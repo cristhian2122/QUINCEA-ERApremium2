@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis XV Años · Jocabet Ruby</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Berkshire+Swash&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#160202;
+    --blush:#a11231;
+    --rose:#D9B679;
+    --rose-deep:#8A6B33;
+    --gold:#C9A05A;
+    --gold-light:#EAD9AC;
+    --ink:#F5E6DC;
+    --ink-soft:#D9BFAE;
+    --cream:#F7ECDD;
+
+    /* paleta "cuento de hadas" — usada en la portada (un solo tono dorado) */
+    --fairy-night:#6e0e2b;
+    --fairy-night-deep:#c2697f;
+    --fairy-lilac:#D9B679;
+    --fairy-lilac-soft:#F0E3C4;
+    --fairy-pink:#F4D28A;
+    --fairy-gold:#daa022;
+    --fairy-gold-deep:#D9A94B;
+    --fairy-glow:#FFF6DE;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;
+    overflow-x:hidden;
+  }
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Montserrat',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  .script{font-family:'Alex Brush', cursive;}
+  .display{font-family:'Cormorant Garamond', serif;}
+  h1,h2,h3{font-weight:500;}
+  a{color:inherit;}
+
+  /* ---------- ornaments ---------- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    margin:0 auto 48px; width:min(360px,80%);
+    position:relative;
+  }
+  .divider .line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative;overflow:hidden;}
+  .divider .line::after{
+    content:"";position:absolute;top:0;left:-40%;width:40%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255, 255, 255, 0.9),transparent);
+    animation:shimmer-line 4.5s ease-in-out infinite;
+  }
+  .divider svg{width:22px;height:22px;flex-shrink:0;}
+  @keyframes shimmer-line{
+    0%{left:-40%;}
+    45%{left:110%;}
+    100%{left:110%;}
+  }
+
+  .eyebrow{
+    letter-spacing:.35em;text-transform:uppercase;font-size:.72rem;
+    color:var(--gold);font-weight:500;text-align:center;
+  }
+
+  /* ---------- scroll progress bar ---------- */
+  #scrollProgress{
+    position:fixed;top:0;left:0;height:3px;width:0%;
+    background:linear-gradient(90deg,var(--rose),var(--gold));
+    z-index:200;box-shadow:0 0 8px rgba(190,154,85,.6);
+    transition:width .08s linear;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh;position:relative;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:56px 24px 40px;
+    background:
+      radial-gradient(ellipse at 50% -10%, var(--blush) 0%, transparent 55%),
+      radial-gradient(ellipse at 15% 10%, rgba(201,160,90,.16) 0%, transparent 45%),
+      radial-gradient(ellipse at 85% 6%, rgba(244,210,138,.14) 0%, transparent 45%),
+      var(--ivory);
+    overflow:hidden;
+  }
+  .hero-bg-glow{
+    position:absolute;inset:-20%;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(201,138,148,.16), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(190,154,85,.14), transparent 42%),
+      radial-gradient(circle at 50% 100%, rgba(201,160,90,.16), transparent 46%);
+    animation:driftGlow 16s ease-in-out infinite alternate;
+  }
+  @keyframes driftGlow{
+    0%{transform:translate(0,0) scale(1);}
+    100%{transform:translate(-3%,3%) scale(1.08);}
+  }
+
+  /* silueta de castillo, muy sutil, para dar continuidad de "reino" */
+  .hero-castle-mark{
+    position:absolute;left:0;right:0;bottom:0;width:100%;z-index:0;
+    opacity:.05;pointer-events:none;
+  }
+  .hero-castle-mark svg{width:100%;height:auto;display:block;}
+
+  /* haz de luz tipo "spotlight" detras de la corona de flores */
+  .wreath-spotlight{
+    position:absolute;top:8%;left:50%;transform:translateX(-50%);
+    width:340px;height:340px;border-radius:50%;z-index:0;pointer-events:none;
+    background:radial-gradient(circle, rgba(244,210,138,.22) 0%, rgba(201,160,90,.12) 45%, transparent 72%);
+    animation:spotlight-pulse 4.5s ease-in-out infinite;
+  }
+  @keyframes spotlight-pulse{0%,100%{opacity:.7;transform:translateX(-50%) scale(1);}50%{opacity:1;transform:translateX(-50%) scale(1.08);}}
+  @media (prefers-reduced-motion: reduce){ .wreath-spotlight{animation:none;} }
+
+  /* wreath */
+  .wreath{position:relative;width:250px;height:250px;margin:0 auto 4px;flex-shrink:0;z-index:1;}
+  .wreath-flower{
+    position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;
+    transform:rotate(calc(360deg / 14 * var(--i))) translateY(-112px) rotate(calc(-360deg / 14 * var(--i)));
+  }
+  .wreath-flower svg{width:100%;height:100%;}
+  .wreath-center{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:0 44px;
+  }
+  .crown-icon{width:30px;height:30px;color:var(--gold);margin-bottom:8px;filter:drop-shadow(0 0 6px rgba(190,154,85,.55));animation:crown-float 3.4s ease-in-out infinite;}
+  .wreath-center .eyebrow{margin-bottom:4px;}
+  .wreath-name{
+    font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:clamp(1.5rem,6vw,2rem);line-height:1.05;
+    letter-spacing:.02em;
+    background:linear-gradient(100deg, var(--rose-deep) 0%, var(--gold) 35%, var(--rose-deep) 60%, var(--gold) 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:title-shine 6s linear infinite;
+  }
+  .wreath-sub{
+    font-family:'Alex Brush',cursive;font-size:1.4rem;color:var(--ink-soft);margin-top:4px;
+  }
+  .wreath-date{
+    font-family:'Cormorant Garamond',serif;font-size:.95rem;letter-spacing:.08em;
+    color:var(--ink);margin-top:8px;
+  }
+
+  /* countdown row (in hero) */
+  .cd-row{
+    display:flex;align-items:flex-start;justify-content:center;gap:clamp(6px,2vw,14px);
+    margin:30px 0 26px;z-index:1;position:relative;
+  }
+  .cd-block{
+    display:flex;flex-direction:column;align-items:center;width:60px;
+    padding:10px 4px;border-radius:10px;
+    background:rgba(255,246,222,.07);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border:1px solid rgba(190,154,85,.4);
+    box-shadow:0 4px 16px rgba(139,75,87,.08), 0 0 0 1px rgba(201,160,90,.18) inset;
+  }
+  .cd-num{
+    font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:clamp(1.7rem,6.5vw,2.4rem);line-height:1;
+    background:linear-gradient(135deg, var(--gold) 0%, var(--rose-deep) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .cd-label{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px;}
+  .cd-colon{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,5vw,2rem);color:var(--gold-light);margin-top:14px;}
+
+  /* music player widget */
+  .player{display:flex;align-items:center;justify-content:center;gap:20px;z-index:1;position:relative;}
+  .player button{
+    background:none;border:none;cursor:pointer;color:var(--rose-deep);
+    display:flex;align-items:center;justify-content:center;padding:6px;
+  }
+  .player button svg{width:19px;height:19px;}
+  .player .decorative{opacity:.55;cursor:default;}
+  #playToggle{
+    width:54px;height:54px;border-radius:50%;
+    background:linear-gradient(135deg, var(--rose-deep), #5A3A6B);
+    color:var(--cream);border:1px solid rgba(244,210,138,.5);
+    transition:background .25s, transform .2s, box-shadow .25s;
+    box-shadow:0 0 0 0 rgba(244,210,138,.0);
+  }
+  #playToggle:hover{background:linear-gradient(135deg, var(--gold), var(--rose-deep));box-shadow:0 0 16px 2px rgba(244,210,138,.4);}
+  #playToggle:active{transform:scale(.94);}
+  #playToggle svg{width:22px;height:22px;}
+  #heartBtn.liked{color:var(--rose);}
+  #heartBtn.liked svg{fill:currentColor;}
+
+  .scroll-cue{
+    margin-top:34px;z-index:1;position:relative;
+    font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scroll-cue .stem{width:1px;height:30px;background:linear-gradient(var(--gold),transparent);animation:stem 2.2s ease-in-out infinite;}
+  @keyframes stem{0%,100%{opacity:.25}50%{opacity:1}}
+
+  /* falling petals */
+  .petal{
+    position:absolute;top:-5%;width:12px;height:12px;
+    background:var(--rose);border-radius:0 60% 0 60%;
+    opacity:.55;animation:fall linear infinite;
+  }
+  @keyframes fall{
+    to{transform:translateY(110vh) rotate(220deg);}
+  }
+  /* twinkling sparkles */
+  .sparkle{
+    position:absolute;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 6px 2px rgba(190,154,85,.55);
+    animation:twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:0;transform:scale(.3);}
+    50%{opacity:1;transform:scale(1);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .petal,.sparkle{animation:none;display:none;}
+    .scroll-cue .stem{animation:none;}
+    .hero-bg-glow{animation:none;}
+    .divider .line::after{animation:none;display:none;}
+    .wreath-name,.crown-icon{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:96px 24px;max-width:760px;margin:0 auto;text-align:center;position:relative;}
+  .section-title{
+    font-size:clamp(2rem,5vw,2.8rem);color:var(--gold);margin-bottom:8px;
+  }
+  .section-lead{
+    color:var(--ink-soft);font-size:.98rem;max-width:480px;margin:0 auto 44px;
+    line-height:1.7;
+  }
+
+  /* familia / padrinos */
+  .familia-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:56px;margin-top:8px;}
+  .familia-block .eyebrow{margin-bottom:10px;}
+  .familia-block p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:var(--ink);}
+
+  /* dress code */
+  .dc-grid{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:8px;}
+  .dc-item{max-width:200px;}
+  .dc-icon{width:40px;height:40px;margin:0 auto 14px;color:var(--gold);}
+  .dc-item h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--rose-deep);margin-bottom:6px;}
+  .dc-item p{color:var(--ink-soft);font-size:.88rem;}
+
+  /* location */
+  .map-wrap{
+    position:relative;
+    border-radius:18px;overflow:hidden;margin-top:8px;
+    box-shadow:0 18px 44px rgba(139,75,87,.22), 0 0 0 1px var(--gold-light);
+  }
+  .map-wrap::after{
+    content:"";position:absolute;inset:10px;border-radius:12px;
+    border:1px solid rgba(244,210,138,.55);pointer-events:none;z-index:2;
+  }
+  .map-wrap iframe{width:100%;height:340px;border:0;display:block;filter:saturate(.9) sepia(.04) contrast(1.03);}
+  .map-badge{
+    position:absolute;top:18px;left:18px;z-index:3;
+    display:flex;align-items:center;gap:10px;
+    padding:10px 16px 10px 12px;border-radius:30px;
+    background:rgba(27,12,12,.72);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border:1px solid rgba(244,210,138,.5);
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+  }
+  .map-badge svg{width:20px;height:20px;color:var(--gold);flex-shrink:0;}
+  .map-badge-text{text-align:left;line-height:1.25;}
+  .map-badge-name{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:var(--ink);}
+  .map-badge-time{font-size:.66rem;letter-spacing:.06em;color:var(--ink-soft);}
+  .map-cta{
+    display:inline-flex;align-items:center;gap:10px;margin-top:26px;
+    padding:13px 30px;border-radius:30px;
+    background:linear-gradient(135deg, var(--rose-deep), #5A3A6B);
+    color:var(--cream);border:1px solid rgba(244,210,138,.55);
+    font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;
+    text-decoration:none;transition:background .25s,transform .2s,box-shadow .25s;
+    box-shadow:0 8px 22px rgba(139,75,87,.22);
+  }
+  .map-cta svg{width:17px;height:17px;flex-shrink:0;}
+  .map-cta:hover{background:linear-gradient(135deg, var(--gold), var(--rose-deep));border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 26px rgba(190,154,85,.35);}
+  .venue-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--ink);margin-bottom:4px;}
+  .venue-time{color:var(--ink-soft);font-size:.9rem;margin-bottom:26px;}
+
+  /* rsvp */
+  .rsvp-card{
+    border:1px solid rgba(190,154,85,.35);padding:40px 28px;
+    background:rgba(255,246,222,.08);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 12px 32px rgba(139,75,87,.1);
+    text-align:left;
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:6px;
+  }
+  .field input,.field select{
+    width:100%;padding:11px 12px;border:1px solid var(--gold-light);background:var(--ivory);
+    font-family:'Montserrat',sans-serif;font-size:.92rem;color:var(--ink);
+  }
+  .field input:focus,.field select:focus{outline:2px solid var(--rose);outline-offset:1px;}
+  .field input::placeholder{color:rgba(217,191,174,.5);}
+  .rsvp-row{display:flex;gap:14px;}
+  .rsvp-row .field{flex:1;}
+  .rsvp-btn{
+    width:100%;padding:13px;margin-top:6px;
+    background:var(--rose-deep);color:var(--cream);border:none;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;
+    transition:background .25s;
+  }
+  .rsvp-btn:hover{background:var(--gold);}
+  .rsvp-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .rsvp-note{font-size:.72rem;color:var(--ink-soft);margin-top:12px;text-align:center;}
+  .rsvp-status{
+    margin-top:16px;text-align:center;font-family:'Cormorant Garamond',serif;
+    font-style:italic;font-size:1.1rem;color:var(--rose-deep);min-height:1.4em;
+  }
+  .rsvp-count{
+    text-align:center;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-soft);margin-top:26px;
+  }
+
+  footer{
+    padding:60px 24px 48px;text-align:center;
+  }
+  footer .script{font-size:2.4rem;color:var(--rose-deep);display:block;margin-bottom:6px;}
+  footer p{font-size:.75rem;letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase;}
+
+  /* ---------- floating sound toggle ---------- */
+  #soundToggle{
+    position:fixed;bottom:20px;right:20px;z-index:60;
+    width:46px;height:46px;border-radius:50%;
+    background:rgba(74,22,32,.82);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    box-shadow:0 2px 10px rgba(59,37,48,.15);
+    transition:opacity .5s ease, transform .25s ease;
+  }
+  #soundToggle:hover{transform:scale(1.08);}
+  #soundToggle svg{width:20px;height:20px;color:var(--rose-deep);}
+  #soundToggle.hidden-init{opacity:0;pointer-events:none;}
+
+  /* ---------- cover / portada de cuento de hadas ---------- */
+  body.locked{
+    overflow:hidden;
+    height:100vh;
+    height:100svh;
+  }
+  #cover{
+    position:fixed;inset:0;z-index:100;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    padding:32px 24px;
+    background:
+      radial-gradient(ellipse at 50% 8%, rgba(244,210,138,.22) 0%, transparent 42%),
+      radial-gradient(ellipse at 15% 85%, rgba(201,160,90,.30) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 78%, rgba(244,210,138,.22) 0%, transparent 55%),
+      linear-gradient(180deg, var(--fairy-night-deep) 0%, var(--fairy-night) 55%, #2E2350 100%);
+    cursor:pointer;
+    overflow:hidden;
+    transition:opacity .9s ease, visibility .9s ease;
+  }
+  #cover.hide{opacity:0;visibility:hidden;pointer-events:none;}
+  #cover.bursting{cursor:default;}
+
+  /* estrellado + luna */
+  #coverStars{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+  #coverStars .star{
+    position:absolute;border-radius:50%;background:var(--fairy-glow);
+    box-shadow:0 0 6px 2px rgba(255,246,222,.65);
+    animation:twinkle ease-in-out infinite;
+  }
+  #coverStars .star.big{background:var(--fairy-gold);box-shadow:0 0 10px 3px rgba(244,210,138,.7);}
+  .cover-moon{
+    position:absolute;top:7%;right:12%;width:54px;height:54px;border-radius:50%;
+    background:radial-gradient(circle at 35% 32%, #FFF9EA 0%, var(--fairy-gold) 60%, var(--fairy-gold-deep) 100%);
+    box-shadow:0 0 34px 10px rgba(244,210,138,.35);
+    z-index:0;
+  }
+  @media (max-width:520px){ .cover-moon{width:38px;height:38px;top:6%;right:8%;} }
+
+  /* castillo de silueta, generico y propio (no marca registrada) */
+  .cover-castle{
+    position:absolute;left:0;right:0;bottom:0;width:100%;
+    height:auto;z-index:0;opacity:.9;pointer-events:none;
+  }
+  .cover-castle svg{width:100%;height:auto;display:block;}
+  .castle-window{animation:window-glow 3.6s ease-in-out infinite;}
+  .castle-window:nth-child(2){animation-delay:.7s;}
+  .castle-window:nth-child(3){animation-delay:1.4s;}
+  @keyframes window-glow{0%,100%{opacity:.35;}50%{opacity:1;}}
+
+  .cover-content{
+    position:relative;z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+
+  .cover-crown-wrap{
+    display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:2px;
+  }
+  .cover-crown{
+    width:52px;height:52px;color:var(--fairy-gold);
+    filter:drop-shadow(0 0 10px rgba(244,210,138,.65));
+    animation:crown-float 3.2s ease-in-out infinite;
+  }
+  @keyframes crown-float{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-6px) rotate(2deg);}}
+
+  .cover-divider{display:flex;align-items:center;justify-content:center;gap:10px;width:min(220px,70%);}
+  .cover-divider .line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--fairy-gold),transparent);}
+  .cover-divider svg{width:14px;height:14px;color:var(--fairy-gold);flex-shrink:0;}
+  .cover-divider.small{width:min(150px,55%);}
+  .cover-divider.small svg{width:10px;height:10px;}
+
+  .cover-pretitle{
+    font-family:'Marcellus',serif;font-style:italic;font-size:1rem;letter-spacing:.04em;
+    color:var(--fairy-lilac-soft);
+  }
+  .cover-story-line{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.92rem;
+    color:var(--fairy-lilac-soft);opacity:.85;max-width:280px;text-align:center;line-height:1.5;
+    margin:-2px 0 2px;
+  }
+
+  .cover-title{
+    position:relative;
+    font-family:'Alex Brush',cursive;font-size:clamp(2.7rem,12vw,3.9rem);
+    line-height:1;margin:2px 0 2px;
+    background:linear-gradient(100deg, var(--fairy-gold-deep) 0%, var(--fairy-glow) 22%, var(--fairy-gold) 45%, var(--fairy-pink) 60%, var(--fairy-gold) 78%, var(--fairy-gold-deep) 100%);
+    background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:title-shine 5s linear infinite;
+    filter:drop-shadow(0 0 18px rgba(244,210,138,.35));
+  }
+  @keyframes title-shine{0%{background-position:0% 50%;}100%{background-position:250% 50%;}}
+
+  .cover-sub{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;
+    color:var(--fairy-lilac-soft);text-align:center;
+  }
+  .cover-date{
+    font-family:'Marcellus',serif;font-size:1.3rem;letter-spacing:.1em;
+    color:var(--fairy-gold);margin:4px 0 2px;
+  }
+
+  /* carta real: pergamino con sello de lacre */
+  .royal-letter{
+    position:relative;z-index:2;
+    width:min(300px,84vw);
+    padding:26px 22px 22px;
+    margin-top:6px;
+    background:
+      linear-gradient(160deg, rgba(255,251,240,.06), transparent 40%),
+      linear-gradient(180deg, #F6ECD2 0%, #EFE0B8 55%, #E7D49E 100%);
+    border-radius:4px;
+    box-shadow:0 22px 50px rgba(0,0,0,.45), 0 0 0 1px rgba(217,169,75,.5) inset;
+    transform-origin:top center;
+    transition:transform .7s cubic-bezier(.5,0,.4,1), opacity .6s ease, box-shadow .5s ease;
+  }
+  .royal-letter::before{
+    content:"";position:absolute;inset:8px;border:1px solid rgba(139,75,87,.35);border-radius:2px;pointer-events:none;
+  }
+  .royal-letter.cast{transform:scale(.55) translateY(-14px) rotateX(35deg);opacity:0;box-shadow:none;}
+
+  .letter-bow{
+    position:absolute;top:-30px;left:50%;transform:translateX(-50%);
+    width:76px;height:56px;z-index:4;pointer-events:none;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));
+  }
+  .letter-bow svg{width:100%;height:100%;display:block;overflow:visible;}
+  .royal-letter-eyebrow{
+    font-family:'Marcellus',serif;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--rose-deep);text-align:center;margin-bottom:6px;
+  }
+  .royal-letter-text{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.92rem;line-height:1.65;
+    color:#3B2418;text-align:center;max-width:230px;margin:0 auto 8px;
+  }
+  .royal-letter-flourish{width:60px;height:14px;margin:6px auto 4px;color:var(--fairy-gold-deep);opacity:.75;}
+
+  .seal-wrap{
+    display:flex;justify-content:center;margin-top:6px;position:relative;z-index:3;
+  }
+  .seal{
+    position:relative;width:78px;height:78px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #E8C878 0%, #8A6B33 55%, #3D2A12 100%);
+    box-shadow:0 6px 14px rgba(0,0,0,.35), 0 0 0 3px rgba(244,210,138,.5);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:transform .5s cubic-bezier(.5,0,.4,1), opacity .5s ease, box-shadow .3s ease;
+    animation:seal-glow 2.6s ease-in-out infinite;
+  }
+  .seal:hover{box-shadow:0 8px 20px rgba(0,0,0,.4), 0 0 0 3px rgba(244,210,138,.75);}
+  .seal svg{width:38px;height:38px;color:var(--fairy-gold);filter:drop-shadow(0 0 4px rgba(0,0,0,.3));}
+  .seal.cast{transform:scale(.25) rotate(50deg);opacity:0;}
+  @keyframes seal-glow{0%,100%{box-shadow:0 6px 14px rgba(0,0,0,.35),0 0 0 3px rgba(244,210,138,.5);}50%{box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 5px rgba(244,210,138,.75);}}
+  .seal-ribbon{
+    position:absolute;left:50%;top:-14px;width:14px;height:34px;
+    background:linear-gradient(180deg,#D9A94B,#8A6B33);transform:translateX(-50%);
+    border-radius:0 0 3px 3px;z-index:2;
+  }
+
+  #cover .cover-hint{
+    margin-top:2px;font-family:'Marcellus',serif;
+    font-size:.98rem;letter-spacing:.08em;color:var(--fairy-gold);
+    animation:hint-pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes hint-pulse{0%,100%{opacity:.6}50%{opacity:1}}
+  @media (prefers-reduced-motion: reduce){
+    #cover .cover-hint,.cover-crown,.cover-title,.castle-window,.seal{animation:none;}
+  }
+
+  /* estallido de destellos al abrir */
+  .burst-spark{
+    position:fixed;top:0;left:0;pointer-events:none;z-index:150;
+    border-radius:50%;
+  }
+  .cover-flash{
+    position:fixed;inset:0;z-index:140;pointer-events:none;
+    background:radial-gradient(circle at var(--fx,50%) var(--fy,50%), rgba(255,246,222,.95), rgba(244,210,138,.3) 40%, transparent 70%);
+    opacity:0;
+  }
+  .cover-flash.flash{animation:flash-pop .8s ease-out forwards;}
+  @keyframes flash-pop{0%{opacity:0;}18%{opacity:1;}100%{opacity:0;}}
+
+  /* ---------- scroll reveal ---------- */
+  .reveal{
+    opacity:0;transform:translateY(30px);
+    transition:opacity .9s cubic-bezier(.2,.6,.2,1), transform .9s cubic-bezier(.2,.6,.2,1);
+  }
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+  .reveal-img{
+    opacity:0;transform:scale(.94);
+    transition:opacity 1s cubic-bezier(.2,.6,.2,1), transform 1s cubic-bezier(.2,.6,.2,1);
+  }
+  .reveal-img.in-view{opacity:1;transform:scale(1);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal,.reveal-img{opacity:1 !important;transform:none !important;transition:none !important;}
+  }
+
+  /* ---------- hero name fade-in (SIN dividir en letras, así el degradado no se rompe) ---------- */
+  .letters{
+    opacity:0;transform:translateY(.4em);
+    transition:opacity .8s ease, transform .8s cubic-bezier(.2,.6,.2,1);
+  }
+  .letters.play{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .letters{opacity:1;transform:none;transition:none;}
+  }
+
+  /* ---------- hover micro-interactions ---------- */
+  .familia-block,.dc-item{transition:transform .35s ease;}
+  .familia-block:hover,.dc-item:hover{transform:translateY(-4px);}
+  .dc-icon{transition:transform .35s ease;}
+  .dc-item:hover .dc-icon{transform:scale(1.12) rotate(-4deg);}
+  .map-cta{position:relative;overflow:hidden;}
+
+  /* ---------- regalos y recuerdos ---------- */
+  .regalos-title{
+    font-family:'Alex Brush',cursive;font-size:clamp(2.2rem,7vw,2.8rem);
+    color:var(--gold);margin-bottom:10px;
+  }
+  .regalo-card{
+    max-width:420px;margin:0 auto;border:1px solid var(--gold);border-radius:16px;
+    padding:40px 30px;background:var(--ivory);
+    box-shadow:0 14px 34px rgba(139,75,87,.1);
+  }
+  .gift-icon{width:44px;height:44px;color:var(--gold);margin:0 auto 18px;display:block;}
+  .regalo-subtitle{
+    font-family:'Alex Brush',cursive;font-size:1.7rem;color:var(--gold);margin-bottom:14px;
+  }
+  .regalo-text{
+    font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--ink-soft);
+    font-size:1.02rem;line-height:1.7;max-width:340px;margin:0 auto;
+  }
+  .qr-frame{
+    width:180px;height:180px;margin:26px auto 0;
+    border:1px dashed var(--gold-light);border-radius:8px;
+    background:var(--blush);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .qr-frame img{width:100%;height:100%;object-fit:contain;}
+  .qr-placeholder{
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    color:var(--rose-deep);padding:14px;text-align:center;
+  }
+  .qr-placeholder svg{width:34px;height:34px;opacity:.55;}
+  .qr-placeholder span{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
+
+  /* ---------- carousel ---------- */
+  .carousel{
+    position:relative;
+    aspect-ratio:4/5;max-width:420px;margin:0 auto;background:var(--blush);
+    border-radius:6px;
+    box-shadow:0 18px 44px rgba(139,75,87,.18), 0 0 0 1px var(--gold);
+    padding:14px;
+    overflow:hidden; /* refuerzo: nada puede salir jamas del marco */
+  }
+  .carousel::after{
+    content:"";position:absolute;inset:14px;border:1px solid rgba(244,210,138,.55);
+    pointer-events:none;z-index:2;border-radius:2px;
+  }
+  /* Tecnica robusta: cada slide ocupa EXACTAMENTE el marco (position:absolute + inset:0)
+     y solo la .active es visible. Asi es imposible que una foto se salga o que se
+     vean varias a la vez, sin depender de calculos de ancho/transform. */
+  .carousel-track{
+    position:relative;
+    height:100%;width:100%;
+    overflow:hidden;
+    border-radius:2px;
+  }
+  .carousel-slide{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(155deg,var(--blush),var(--ivory) 70%);
+    opacity:0;visibility:hidden;
+    transition:opacity .6s ease;
+    pointer-events:none;
+  }
+  .carousel-slide.active{
+    opacity:1;visibility:visible;pointer-events:auto;
+  }
+  .carousel-slide img{display:block;width:100%;height:100%;object-fit:cover;}
+  .carousel-slide .slide-inner{
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    color:var(--rose-deep);font-family:'Cormorant Garamond',serif;font-style:italic;
+  }
+  .carousel-slide svg{width:34px;height:34px;opacity:.5;}
+  /* aviso elegante cuando una foto del carrusel no carga, en vez de fondo vacio */
+  .carousel-slide .img-fallback{
+    display:none;flex-direction:column;align-items:center;gap:10px;
+    color:var(--gold-light);font-family:'Cormorant Garamond',serif;font-style:italic;
+    text-align:center;padding:20px;
+    position:absolute;inset:0;justify-content:center;
+  }
+  .carousel-slide .img-fallback svg{width:34px;height:34px;opacity:.6;}
+  .carousel-slide .img-fallback span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-style:normal;opacity:.85;}
+  .carousel-corner{
+    position:absolute;width:22px;height:22px;color:var(--gold);z-index:3;
+  }
+  .carousel-corner.tl{top:6px;left:6px;}
+  .carousel-corner.tr{top:6px;right:6px;transform:scaleX(-1);}
+  .carousel-corner.bl{bottom:6px;left:6px;transform:scaleY(-1);}
+  .carousel-corner.br{bottom:6px;right:6px;transform:scale(-1);}
+  .carousel-arrow{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+    width:38px;height:38px;border-radius:50%;
+    background:rgba(74,22,32,.82);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:background .25s;
+  }
+  .carousel-arrow:hover{background:var(--gold);color:var(--ivory);}
+  .carousel-arrow svg{width:16px;height:16px;}
+  .carousel-prev{left:20px;}
+  .carousel-next{right:20px;}
+  .carousel-dots{
+    display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap;
+  }
+  .carousel-dot{
+    width:8px;height:8px;border-radius:50%;background:var(--gold-light);
+    border:none;cursor:pointer;padding:0;transition:background .25s,transform .25s;
+  }
+  .carousel-dot.active{background:var(--rose-deep);transform:scale(1.25);}
+
+  /* ---------- featured photo ---------- */
+  .featured{padding-top:20px;padding-bottom:20px;}
+  .feature-frame{
+    position:relative;max-width:420px;margin:0 auto;
+    aspect-ratio:3/4;
+    transform-style:preserve-3d;
+    transition:transform .25s ease-out;
+    box-shadow:0 20px 50px rgba(139,75,87,.14);
+  }
+  .feature-frame::before{
+    content:"";position:absolute;inset:0;border:1px solid var(--gold);
+  }
+  .feature-frame::after{
+    content:"";position:absolute;inset:14px;border:1px solid var(--gold-light);
+    pointer-events:none;
+  }
+  .feature-inner{
+    position:absolute;inset:14px;overflow:hidden;
+    background:linear-gradient(160deg,var(--blush),var(--ivory) 75%);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .6s ease;
+  }
+  .feature-inner img{display:block;}
+  .feature-frame:hover .feature-inner{transform:scale(1.03);}
+  .feature-placeholder{
+    display:flex;flex-direction:column;align-items:center;gap:12px;
+    color:var(--rose-deep);text-align:center;padding:24px;
+  }
+  .feature-placeholder svg{width:40px;height:40px;opacity:.5;}
+  .feature-placeholder span{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);}
+  .feature-corner{
+    position:absolute;width:26px;height:26px;color:var(--gold);z-index:2;
+    animation:sparkle-corner 3.4s ease-in-out infinite;
+  }
+  .feature-corner.tl{top:0;left:0;}
+  .feature-corner.tr{top:0;right:0;transform:scaleX(-1);}
+  .feature-corner.bl{bottom:0;left:0;transform:scaleY(-1);}
+  .feature-corner.br{bottom:0;right:0;transform:scale(-1);}
+  .feature-corner:nth-child(2){animation-delay:.6s;}
+  .feature-corner:nth-child(3){animation-delay:1.2s;}
+  .feature-corner:nth-child(4){animation-delay:1.8s;}
+  @keyframes sparkle-corner{0%,100%{opacity:.55;}50%{opacity:1;}}
+  .feature-caption{
+    text-align:center;font-size:1.6rem;color:var(--rose-deep);margin-top:22px;
+  }
+
+  /* ---------- ambient petals across the page ---------- */
+  #ambientPetals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+  #ambientPetals .petal{position:absolute;}
+  @media (prefers-reduced-motion: reduce){ #ambientPetals{display:none;} }
+
+  /* ---------- calendar dropdown ---------- */
+  .calendar-wrap{position:relative;display:inline-flex;}
+  .calendar-wrap-main{margin-top:22px;z-index:1;}
+  .agendar-btn{
+    display:flex;align-items:center;gap:10px;
+    padding:13px 26px;border-radius:30px;
+    background:linear-gradient(135deg, var(--rose-deep), #5A3A6B);
+    color:var(--cream);border:1px solid rgba(244,210,138,.55);
+    font-family:'Montserrat',sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    cursor:pointer;transition:background .25s,transform .2s,box-shadow .25s;
+    box-shadow:0 8px 22px rgba(139,75,87,.22);
+  }
+  .agendar-btn svg{width:17px;height:17px;flex-shrink:0;}
+  .agendar-btn:hover{background:linear-gradient(135deg, var(--gold), var(--rose-deep));border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 26px rgba(190,154,85,.35);}
+  .agendar-btn:active{transform:translateY(0);}
+
+  /* ---------- rose bouquets ---------- */
+  .bouquet{position:absolute;pointer-events:none;z-index:0;opacity:.9;}
+  .bouquet-hero-left{
+    width:110px;bottom:-6px;left:-18px;
+    transform:rotate(-8deg);
+  }
+  .bouquet-hero-right{
+    width:110px;bottom:-6px;right:-18px;
+    transform:rotate(8deg) scaleX(-1);
+  }
+  @media (max-width:640px){
+    .bouquet-hero-left,.bouquet-hero-right{width:70px;opacity:.7;}
+  }
+  .bouquet-inline{
+    position:static;display:block;width:64px;margin:0 auto 10px;opacity:1;
+  }
+  .bouquet-footer{
+    width:56px;display:inline-block;vertical-align:middle;margin:0 10px;opacity:.9;
+  }
+  .calendar-dropdown{
+    position:absolute;bottom:120%;left:50%;transform:translateX(-50%) translateY(8px);
+    min-width:210px;background:rgba(42,14,20,.97);
+    border:1px solid var(--gold-light);border-radius:6px;
+    box-shadow:0 12px 30px rgba(59,37,48,.2);
+    padding:8px;opacity:0;pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;z-index:70;
+  }
+  .calendar-dropdown.open{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0);}
+  .calendar-dropdown a,.calendar-dropdown button{
+    display:flex;align-items:center;gap:10px;width:100%;padding:10px 10px;
+    font-size:.8rem;color:var(--ink);text-decoration:none;background:none;border:none;
+    cursor:pointer;text-align:left;border-radius:4px;font-family:'Montserrat',sans-serif;
+  }
+  .calendar-dropdown a svg,.calendar-dropdown button svg{width:16px;height:16px;color:var(--gold);flex-shrink:0;}
+  .calendar-dropdown a:hover,.calendar-dropdown button:hover{background:var(--blush);}
+</style>
+</head>
+<body class="locked">
+
+<div id="scrollProgress"></div>
+
+<!-- Pantalla de carta: portada de cuento de hadas -->
+<div id="cover">
+  <div class="cover-flash" id="coverFlash"></div>
+  <div id="coverStars"></div>
+  <div class="cover-moon"></div>
+
+  <!-- silueta de castillo (diseño original, generico) -->
+  <div class="cover-castle">
+    <svg viewBox="0 0 500 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 160V90h18V70h10V90h14V60h9V40l7-10 7 10v20h9v30h16V78h10V58h8V38l7-9 7 9v20h8v20h18V70h9V50h7l6-8 6 8h7v20h9v20h20V88h8V68h6l6-9 6 9h6v20h8v20h24V100h9V80h7V60l7-9 7 9v20h7v20h9v20h20V96h9V76h8V56l7-8 7 8v20h8v20h9v20h60v20H0z" fill="#150F26"/>
+      <rect class="castle-window" x="121" y="66" width="7" height="10" rx="1" fill="var(--fairy-gold)"/>
+      <rect class="castle-window" x="185" y="46" width="7" height="10" rx="1" fill="var(--fairy-gold)"/>
+      <rect class="castle-window" x="253" y="86" width="7" height="10" rx="1" fill="var(--fairy-gold)"/>
+      <rect class="castle-window" x="325" y="76" width="7" height="10" rx="1" fill="var(--fairy-gold)"/>
+      <rect class="castle-window" x="378" y="96" width="7" height="10" rx="1" fill="var(--fairy-gold)"/>
+    </svg>
+  </div>
+
+  <div class="cover-content">
+    <div class="cover-crown-wrap">
+      <svg class="cover-crown" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8z"/><circle cx="3" cy="6" r="1.5"/><circle cx="12" cy="4" r="1.5"/><circle cx="21" cy="6" r="1.5"/><circle cx="12" cy="14" r="1.4" fill="var(--fairy-night)"/></svg>
+    </div>
+
+    <div class="cover-divider">
+      <span class="line"></span>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8L12 2z"/></svg>
+      <span class="line"></span>
+    </div>
+
+    <p class="cover-pretitle">Había una vez una princesa que soñaba con esta noche...</p>
+    <h1 class="cover-title">Mis Quince Años</h1>
+    <p class="cover-sub">Con amor hemos reservado un lugar para ti en mi cuento de hadas</p>
+    <p class="cover-date">05 . 09 . 2026</p>
+
+    <div class="cover-divider small">
+      <span class="line"></span>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8L12 2z"/></svg>
+      <span class="line"></span>
+    </div>
+
+    <div class="royal-letter" id="royalLetter">
+      <div class="letter-bow">
+        <svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bowGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F4D28A"/>
+              <stop offset="55%" stop-color="#C9A05A"/>
+              <stop offset="100%" stop-color="#8A6B33"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 32 C34 32 10 20 6 40 C2 58 30 54 50 38Z" fill="url(#bowGrad)" stroke="#6B4A1F" stroke-width="1.2"/>
+          <path d="M50 32 C66 32 90 20 94 40 C98 58 70 54 50 38Z" fill="url(#bowGrad)" stroke="#6B4A1F" stroke-width="1.2"/>
+          <path d="M28 36c-10 1-18 5-21 15" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M72 36c10 1 18 5 21 15" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M50 34 C42 46 38 58 34 68 L45 60 L50 70 L55 60 L66 68 C62 58 58 46 50 34Z" fill="url(#bowGrad)" stroke="#6B4A1F" stroke-width="1.2"/>
+          <ellipse cx="50" cy="36" rx="11" ry="9" fill="#8A6B33" stroke="#6B4A1F" stroke-width="1.2"/>
+          <ellipse cx="45" cy="32" rx="4" ry="3" fill="#FFFFFF" fill-opacity=".4"/>
+        </svg>
+      </div>
+      <p class="royal-letter-eyebrow">INVITACION ESPECIAL</p>
+      <svg class="royal-letter-flourish" viewBox="0 0 60 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h20M40 7h20M25 7c1-4 4-6 5-6s4 2 5 6c-1 4-4 6-5 6s-4-2-5-6Z"/></svg>
+      <p class="royal-letter-text"> Hoy comienza un nuevo capítulo en mi vida y quiero compartirlo contigo</p>
+      <p> .</p>
+      <div class="seal-wrap">
+        <div class="seal-ribbon"></div>
+        <div class="seal" id="wandWrap">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8z"/><circle cx="3" cy="6" r="1.4"/><circle cx="12" cy="4" r="1.4"/><circle cx="21" cy="6" r="1.4"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <p class="cover-hint" id="coverHint">Toca el sello  para abrir</p>
+  </div>
+</div>
+
+<!-- Música de fondo: reemplaza el src por tu archivo de vals de XV años -->
+<audio id="bgm" loop preload="auto">
+  <source src="musica-fondo.mp3" type="audio/mpeg">
+</audio>
+<button id="soundToggle" class="hidden-init" aria-label="Silenciar música">
+  <svg id="soundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16 8.5a5 5 0 010 7M19 6a9 9 0 010 12"/></svg>
+</button>
+
+<div class="hero" id="petalHost">
+  <div class="hero-bg-glow"></div>
+  <div class="wreath-spotlight"></div>
+  <div class="hero-castle-mark">
+    <svg viewBox="0 0 500 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 90V50h12V38h7V50h9V32h6V22l5-6 5 6v10h6v18h10V44h7V30h5V18l5-6 5 6v12h5v12h12V38h6V26h4l4-6 4 6h4v12h6v12h13V46h6V32h5V18l5-6 5 6v14h5v12h6v12h40v12H0z" fill="var(--rose-deep)"/>
+    </svg>
+  </div>
+
+  <svg class="bouquet bouquet-hero-left" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#6E7F58" stroke-width="2" fill="none">
+      <path d="M50 130 C 48 100, 40 70, 30 45"/>
+      <path d="M50 130 C 50 95, 50 65, 50 35"/>
+      <path d="M50 130 C 52 100, 60 70, 70 45"/>
+    </g>
+    <path d="M42 90 C 32 88, 28 78, 34 70 C 40 78, 42 85, 42 90Z" fill="#9CAE86" stroke="#6E7F58" stroke-width="0.6"/>
+    <path d="M60 95 C 70 92, 74 82, 68 74 C 62 82, 60 90, 60 95Z" fill="#9CAE86" stroke="#6E7F58" stroke-width="0.6"/>
+    <path d="M50 120 L35 132 L50 128 L65 132 Z" fill="#BE9A55"/>
+    <circle cx="50" cy="122" r="4" fill="#8B4B57"/>
+    <g transform="translate(30,40) scale(0.9)">
+      <g fill="#C98A94" stroke="#8B4B57" stroke-width="0.6">
+        <ellipse cx="15" cy="9" rx="9" ry="10"/>
+        <ellipse cx="5" cy="20" rx="9" ry="10" transform="rotate(-60 5 20)"/>
+        <ellipse cx="25" cy="20" rx="9" ry="10" transform="rotate(60 25 20)"/>
+      </g>
+      <circle cx="15" cy="16" r="5" fill="#BE9A55"/>
+    </g>
+    <g transform="translate(48,24) scale(1.05)">
+      <g fill="#C98A94" stroke="#8B4B57" stroke-width="0.6">
+        <ellipse cx="15" cy="9" rx="9" ry="10"/>
+        <ellipse cx="5" cy="20" rx="9" ry="10" transform="rotate(-60 5 20)"/>
+        <ellipse cx="25" cy="20" rx="9" ry="10" transform="rotate(60 25 20)"/>
+      </g>
+      <circle cx="15" cy="16" r="5" fill="#BE9A55"/>
+    </g>
+    <g transform="translate(66,42) scale(0.85)">
+      <g fill="#C98A94" stroke="#8B4B57" stroke-width="0.6">
+        <ellipse cx="15" cy="9" rx="9" ry="10"/>
+        <ellipse cx="5" cy="20" rx="9" ry="10" transform="rotate(-60 5 20)"/>
+        <ellipse cx="25" cy="20" rx="9" ry="10" transform="rotate(60 25 20)"/>
+      </g>
+      <circle cx="15" cy="16" r="5" fill="#BE9A55"/>
+    </g>
+  </svg>
+  <svg class="bouquet bouquet-hero-right" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#6E7F58" stroke-width="2" fill="none">
+      <path d="M50 130 C 48 100, 40 70, 30 45"/>
+      <path d="M50 130 C 50 95, 50 65, 50 35"/>
+      <path d="M50 130 C 52 100, 60 70, 70 45"/>
+    </g>
+    <path d="M42 90 C 32 88, 28 78, 34 70 C 40 78, 42 85, 42 90Z" fill="#9CAE86" stroke="#6E7F58" stroke-width="0.6"/>
+    <path d="M60 95 C 70 92, 74 82, 68 74 C 62 82, 60 90, 60 95Z" fill="#9CAE86" stroke="#6E7F58" stroke-width="0.6"/>
+    <path d="M50 120 L35 132 L50 128 L65 132 Z" fill="#BE9A55"/>
+    <circle cx="50" cy="122" r="4" fill="#8B4B57"/>
+    <g transform="translate(30,40) scale(0.9)">
+      <g fill="#C98A94" stroke="#8B4B57" stroke-width="0.6">
+        <ellipse cx="15" cy="9" rx="9" ry="10"/>
+        <ellipse cx="5" cy="20" rx="9" ry="10" transform="rotate(-60 5 20)"/>
+        <ellipse cx="25" cy="20" rx="9" ry="10" transform="rotate(60 25 20)"/>
+      </g>
+      <circle cx="15" cy="16" r="5" fill="#BE9A55"/>
+    </g>
+    <g transform="translate(48,24) scale(1.05)">
+      <g fill="#C98A94" stroke="#8B4B57" stroke-width="0.6">
+        <ellipse cx="15" cy="9" rx="9" ry="10"/>
+        <ellipse cx="5" cy="20" rx="9" ry="10" transform="rotate(-60 5 20)"/>
+        <ellipse cx="25" cy="20" rx="9" ry="10" transform="rotate(60 25 20)"/>
+      </g>
+      <circle cx="15" cy="16" r="5" fill="#BE9A55"/>
+    </g>
+    <g transform="translate(66,42) scale(0.85)">
+      <g fill="#C98A94" stroke="#8B4B57" stroke-width="0.6">
+        <ellipse cx="15" cy="9" rx="9" ry="10"/>
+        <ellipse cx="5" cy="20" rx="9" ry="10" transform="rotate(-60 5 20)"/>
+        <ellipse cx="25" cy="20" rx="9" ry="10" transform="rotate(60 25 20)"/>
+      </g>
+      <circle cx="15" cy="16" r="5" fill="#BE9A55"/>
+    </g>
+  </svg>
+
+  <div class="wreath" id="wreath">
+    <div class="wreath-center">
+      <svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8z"/><circle cx="3" cy="6" r="1.4"/><circle cx="12" cy="4" r="1.4"/><circle cx="21" cy="6" r="1.4"/></svg>
+      <p class="eyebrow">XV Años</p>
+      <h1 class="wreath-name letters" id="heroName">Jocabet<br>Ruby</h1>
+      <p class="wreath-sub">Valenzuela Vilca</p>
+      <p class="wreath-date">05 / 09 / 2026</p>
+    </div>
+  </div>
+
+  <div class="cd-row" id="countdown">
+    <div class="cd-block"><span class="cd-num" id="cd-days">00</span><span class="cd-label">Días</span></div>
+    <span class="cd-colon">:</span>
+    <div class="cd-block"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">Horas</span></div>
+    <span class="cd-colon">:</span>
+    <div class="cd-block"><span class="cd-num" id="cd-min">00</span><span class="cd-label">Minutos</span></div>
+    <span class="cd-colon">:</span>
+    <div class="cd-block"><span class="cd-num" id="cd-sec">00</span><span class="cd-label">Segundos</span></div>
+  </div>
+
+  <div class="player">
+    <button id="heartBtn" aria-label="Me gusta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9C.5 8 2.5 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21.5 4 23.5 8 21.5 12 19 16.5 12 21 12 21z"/></svg>
+    </button>
+    <button class="decorative" aria-hidden="true" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14l-9-7 9-7zM5 5h2v14H5V5z"/></svg>
+    </button>
+    <button id="playToggle" aria-label="Reproducir música">
+      <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button class="decorative" aria-hidden="true" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l9-7-9-7zM17 5h2v14h-2V5z"/></svg>
+    </button>
+     <button id="heartBtn" aria-label="Me gusta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9C.5 8 2.5 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21.5 4 23.5 8 21.5 12 19 16.5 12 21 12 21z"/></svg>
+    </button>
+  </div>
+
+  <div class="calendar-wrap calendar-wrap-main">
+    <button id="addCalendarBtn" class="agendar-btn" aria-haspopup="true" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      Agendar evento
+    </button>
+    <div class="calendar-dropdown" id="calendarDropdown">
+      <a id="gcalLink" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Google Calendar
+      </a>
+      <a id="outlookLink" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Outlook
+      </a>
+      <button id="icsBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Apple / Otros (.ics)
+      </button>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>Desliza</span><span class="stem"></span></div>
+</div>
+
+<div id="ambientPetals"></div>
+
+<section class="featured">
+  <div class="feature-frame reveal-img" id="featureFrame">
+    <svg class="feature-corner tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 2v10M2 2h10"/></svg>
+    <svg class="feature-corner tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 2v10M2 2h10"/></svg>
+    <svg class="feature-corner bl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 2v10M2 2h10"/></svg>
+    <svg class="feature-corner br" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 2v10M2 2h10"/></svg>
+    <div class="feature-inner">
+      <img src="imagen1.jpg" alt="Jocabet Ruby" style="width:100%;height:100%;object-fit:cover;"
+           onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend', '&lt;div class=&quot;feature-placeholder&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;18&quot; height=&quot;18&quot; rx=&quot;2&quot;/&gt;&lt;circle cx=&quot;8.5&quot; cy=&quot;8.5&quot; r=&quot;1.5&quot;/&gt;&lt;path d=&quot;M21 15l-5-5L5 21&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Foto pendiente&lt;/span&gt;&lt;/div&gt;');">
+    </div>
+  </div>
+  <p class="feature-caption script reveal">Hoy sueño, mañana vivo</p>
+</section>
+
+<section>
+  <svg class="bouquet-inline reveal" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#6E7F58" stroke-width="2" fill="none">
+      <path d="M50 130 C 48 100, 40 70, 30 45"/>
+      <path d="M50 130 C 50 95, 50 65, 50 35"/>
+      <path d="M50 130 C 52 100, 60 70, 70 45"/>
+    </g>
+    <path d="M42 90 C 32 88, 28 78, 34 70 C 40 78, 42 85, 42 90Z" fill="#9CAE86" stroke="#6E7F58" stroke-width="0.6"/>
+    <path d="M60 95 C 70 92, 74 82, 68 74 C 62 82, 60 90, 60 95Z" fill="#9CAE86" stroke="#6E7F58" stroke-width="0.6"/>
+    <path d="M50 120 L35 132 L50 128 L65 132 Z" fill="#BE9A55"/>
+    <circle cx="50" cy="122" r="4" fill="#8B4B57"/>
+    <g transform="translate(30,40) scale(0.9)">
+      <g fill="#C98A94" stroke="#8B4B57" stroke-width="0.6">
+        <ellipse cx="15" cy="9" rx="9" ry="10"/>
+        <ellipse cx="5" cy="20" rx="9" ry="10" transform="rotate(-60 5 20)"/>
+        <ellipse cx="25" cy="20" rx="9" ry="10" transform="rotate(60 25 20)"/>
+      </g>
+      <circle cx="15" cy="16" r="5" fill="#BE9A55"/>
+    </g>
+    <g transform="translate(48,24) scale(1.05)">
+      <g fill="#C98A94" stroke="#8B4B57" stroke-width="0.6">
+        <ellipse cx="15" cy="9" rx="9" ry="10"/>
+        <ellipse cx="5" cy="20" rx="9" ry="10" transform="rotate(-60 5 20)"/>
+        <ellipse cx="25" cy="20" rx="9" ry="10" transform="rotate(60 25 20)"/>
+      </g>
+      <circle cx="15" cy="16" r="5" fill="#BE9A55"/>
+    </g>
+    <g transform="translate(66,42) scale(0.85)">
+      <g fill="#C98A94" stroke="#8B4B57" stroke-width="0.6">
+        <ellipse cx="15" cy="9" rx="9" ry="10"/>
+        <ellipse cx="5" cy="20" rx="9" ry="10" transform="rotate(-60 5 20)"/>
+        <ellipse cx="25" cy="20" rx="9" ry="10" transform="rotate(60 25 20)"/>
+      </g>
+      <circle cx="15" cy="16" r="5" fill="#BE9A55"/>
+    </g>
+  </svg>
+  <p class="eyebrow reveal">Con la bendición de</p>
+  <h2 class="section-title reveal">Nuestra familia</h2>
+  <div class="divider reveal"><span class="line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1"><path d="M12 21s-7-4.5-9.5-9C.5 8 2.5 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21.5 4 23.5 8 21.5 12 19 16.5 12 21 12 21z"/></svg>
+  <span class="line"></span></div>
+  <div class="familia-grid reveal">
+    <div class="familia-block">
+      <p class="eyebrow">Mis padres</p>
+      <p>Familia Valenzuela Vilca</p>
+    </div>
+    <div class="familia-block">
+      <p class="eyebrow">Mis padrinos</p>
+      <p>Alex Vilca &amp; Nelly Mendez</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow reveal">Código de vestimenta</p>
+  <h2 class="section-title reveal">Elegante formal</h2>
+  <div class="divider reveal"><span class="line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1"><path d="M12 2l2 4-2 3-2-3 2-4z"/><path d="M6 8l6-2 6 2-2 3H8L6 8z"/><path d="M8 11l-2 9h12l-2-9"/></svg>
+  <span class="line"></span></div>
+  <div class="dc-grid reveal">
+    <div class="dc-item">
+      <svg class="dc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 2l4 3 4-3 3 4-3 2v13H5V8L2 6l3-4z"/></svg>
+      <h3>Caballeros</h3>
+      <p>Traje formal</p>
+    </div>
+    <div class="dc-item">
+      <svg class="dc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2v6l-2 2-4 12h12L14 10l-2-2z"/></svg>
+      <h3>Damas</h3>
+      <p>Vestido de gala</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow reveal">Momentos</p>
+  <h2 class="section-title reveal">Galería</h2>
+  <p class="section-lead reveal">Mi sesion de fotos antes del evento</p>
+
+  <div class="carousel reveal-img" id="carousel">
+    <svg class="carousel-corner tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 2v10M2 2h10"/></svg>
+    <svg class="carousel-corner tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 2v10M2 2h10"/></svg>
+    <svg class="carousel-corner bl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 2v10M2 2h10"/></svg>
+    <svg class="carousel-corner br" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 2v10M2 2h10"/></svg>
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide active">
+        <img src="imagen2.jpg" alt="Jocabet Ruby" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>imagen2.jpg no encontrada</span></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="imagen3.jpg" alt="Jocabet Ruby" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>imagen3.jpg no encontrada</span></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="imagen4.jpg" alt="Jocabet Ruby" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>imagen4.jpg no encontrada</span></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="imagen5.jpg" alt="Jocabet Ruby" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>imagen5.jpg no encontrada</span></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="imagen6.jpg" alt="Jocabet Ruby" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>imagen6.jpg no encontrada</span></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="imagen6.jpg" alt="Jocabet Ruby" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>imagen7.jpg no encontrada</span></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="imagen2.jpg" alt="Jocabet Ruby" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>imagen8.jpg no encontrada</span></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="imagen5.jpg" alt="Jocabet Ruby" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>imagen9.jpg no encontrada</span></div>
+      </div>
+    </div>
+    <button class="carousel-arrow carousel-prev" id="carPrev" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="carousel-arrow carousel-next" id="carNext" aria-label="Foto siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="carousel-dots" id="carDots"></div>
+</section>
+
+<section>
+  <p class="eyebrow reveal">Nos vemos en</p>
+  <h2 class="section-title reveal">Cañete</h2>
+  <p class="venue-name reveal">Local y evento el ÑAÑON</p>
+  <p class="venue-time reveal">05 de septiembre, 2026 · 8:00 PM</p>
+  <div class="map-wrap reveal-img">
+    <div class="map-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <div class="map-badge-text">
+        <p class="map-badge-name">El ÑAÑON</p>
+        <p class="map-badge-time">05 sep · 8:00 PM</p>
+      </div>
+    </div>
+    <iframe src="https://www.google.com/maps?q=-13.064598015691052,-76.35410260305449&z=18&t=k&output=embed" loading="lazy" title="Ubicación del local"></iframe>
+  </div>
+  <a class="map-cta reveal" href="https://maps.app.goo.gl/DiWxcAXNwA4Lh9Ji7" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    Cómo llegar
+  </a>
+</section>
+
+<section>
+  <h2 class="regalos-title reveal">Regalo</h2>
+  <p class="section-lead reveal">Tu cariño y presencia son el mejor regalo de todos</p>
+  <div class="divider reveal"><span class="line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1"><path d="M20 4L4 20M4 4l16 16" stroke-linecap="round" opacity="0"/><path d="M12 3l1.6 6.2L20 11l-6.4 1.8L12 19l-1.6-6.2L4 11l6.4-1.8L12 3z"/></svg>
+  <span class="line"></span></div>
+
+  <div class="regalo-card reveal-img">
+    <svg class="gift-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+      <rect x="3" y="9" width="18" height="5" rx="1"/>
+      <rect x="4.5" y="14" width="15" height="7" rx="1"/>
+      <path d="M12 9v12"/>
+      <path d="M12 9c-1.5-4-6-4.5-6-1.5C6 9.5 9 9.5 12 9z"/>
+      <path d="M12 9c1.5-4 6-4.5 6-1.5 0 2-3 2-6 1.5z"/>
+    </svg>
+    <p class="regalo-subtitle">Sugerencia de Regalo</p>
+    <p class="regalo-text">Tu presencia es el mejor regalo, pero si deseas hacer un aporte monetario, puedes hacerlo escaneando el siguiente código QR. ¡Gracias por ser parte de este día especial!</p>
+
+    <div class="qr-frame">
+  <img src="qr f.png" alt="Código QR para aporte"
+       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+  <div class="qr-placeholder" style="display:none;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM19 19h2v2h-2z"/></svg>
+    <span>Josue Valenzuela</span>
+  </div>
+</div>
+</div>
+</section>
+
+<section id="rsvp-section">
+  <p class="eyebrow reveal">Tu presencia es el mejor regalo</p>
+  <h2 class="section-title reveal">Confirma tu asistencia</h2>
+  <div class="divider reveal"><span class="line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1"><path d="M4 12l5 5L20 6"/></svg>
+  <span class="line"></span></div>
+  <form class="rsvp-card reveal" id="rsvpForm">
+    <div class="field">
+      <label for="rsvpName">Nombre completo</label>
+      <input id="rsvpName" type="text" required placeholder="Escribe tu nombre">
+    </div>
+    <div class="rsvp-row">
+      <div class="field">
+        <label for="rsvpAttend">¿Asistirás?</label>
+        <select id="rsvpAttend">
+          <option value="Sí">Sí, ahí estaré</option>
+          <option value="No">No podré ir</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rsvpGuests">N.º de acompañantes</label>
+        <input id="rsvpGuests" type="number" min="0" max="30" value="0">
+      </div>
+    </div>
+    <button class="rsvp-btn" type="submit">Enviar</button>
+    <p class="rsvp-status" id="rsvpStatus"></p>
+    <p class="rsvp-note"></p>
+    <a id="waLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none"></a>
+  </form>
+  <p class="rsvp-count" id="rsvpCount"></p>
+</section>
+
+<footer>
+  <svg class="bouquet-footer" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#6E7F58" stroke-width="2" fill="none"><path d="M50 130 C 50 95, 50 65, 50 35"/></g>
+    <path d="M50 120 L35 132 L50 128 L65 132 Z" fill="#BE9A55"/>
+    <g transform="translate(35,25) scale(1.1)">
+      <g fill="#C98A94" stroke="#8B4B57" stroke-width="0.6">
+        <ellipse cx="15" cy="9" rx="9" ry="10"/>
+        <ellipse cx="5" cy="20" rx="9" ry="10" transform="rotate(-60 5 20)"/>
+        <ellipse cx="25" cy="20" rx="9" ry="10" transform="rotate(60 25 20)"/>
+      </g>
+      <circle cx="15" cy="16" r="5" fill="#BE9A55"/>
+    </g>
+  </svg>
+  <span class="script reveal">Jocabet</span>
+  <svg class="bouquet-footer" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#6E7F58" stroke-width="2" fill="none"><path d="M50 130 C 50 95, 50 65, 50 35"/></g>
+    <path d="M50 120 L35 132 L50 128 L65 132 Z" fill="#BE9A55"/>
+    <g transform="translate(35,25) scale(1.1)">
+      <g fill="#C98A94" stroke="#8B4B57" stroke-width="0.6">
+        <ellipse cx="15" cy="9" rx="9" ry="10"/>
+        <ellipse cx="5" cy="20" rx="9" ry="10" transform="rotate(-60 5 20)"/>
+        <ellipse cx="25" cy="20" rx="9" ry="10" transform="rotate(60 25 20)"/>
+      </g>
+      <circle cx="15" cy="16" r="5" fill="#BE9A55"/>
+    </g>
+  </svg>
+  <p class="reveal"> copyright &nbsp;—&nbsp; <a href="https://linktr.ee/CristhianValenzuela26" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">@Cristhian Valenzuela</a></p>
+   <span class="script reveal">.</span>
+</footer>
+
+<script>
+  // ---- avoid the browser restoring a mid-page scroll position on reload (mobile "starts blank" bug) ----
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  window.scrollTo(0, 0);
+
+  // ---- scroll progress bar ----
+  (function(){
+    var bar = document.getElementById('scrollProgress');
+    function update(){
+      var h = document.documentElement;
+      var scrollTop = h.scrollTop || document.body.scrollTop;
+      var scrollH = h.scrollHeight - h.clientHeight;
+      var pct = scrollH > 0 ? (scrollTop / scrollH) * 100 : 0;
+      bar.style.width = pct + '%';
+    }
+    document.addEventListener('scroll', update, {passive:true});
+    update();
+  })();
+
+  // ---- scroll reveal ----
+  (function(){
+    var els = document.querySelectorAll('.reveal, .reveal-img');
+    if(!els.length) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){ els.forEach(function(el){ el.classList.add('in-view'); }); return; }
+
+    els.forEach(function(el, i){
+      el.style.transitionDelay = (i % 4) * 0.08 + 's';
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  })();
+
+  // ---- hero name fade-in (SIN partir en letras, para no romper el degradado del texto) ----
+  (function(){
+    var target = document.getElementById('heroName');
+    if(!target) return;
+    window.__playHeroLetters = function(){ target.classList.add('play'); };
+  })();
+
+  // ---- carousel (cada slide ocupa el marco completo; solo la .active se ve) ----
+  (function(){
+    var track = document.getElementById('carouselTrack');
+    var dotsWrap = document.getElementById('carDots');
+    var prevBtn = document.getElementById('carPrev');
+    var nextBtn = document.getElementById('carNext');
+    if(!track) return;
+    var slideEls = Array.prototype.slice.call(track.children);
+    var slides = slideEls.length;
+    var index = 0;
+    var timer = null;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    for(var i=0;i<slides;i++){
+      var dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (i===0 ? ' active' : '');
+      dot.setAttribute('aria-label','Ir a la foto ' + (i+1));
+      dot.addEventListener('click', function(idx){ return function(){ goTo(idx); restart(); }; }(i));
+      dotsWrap.appendChild(dot);
+    }
+    var dots = dotsWrap.children;
+
+    function render(){
+      for(var s=0; s<slideEls.length; s++){ slideEls[s].classList.toggle('active', s===index); }
+      for(var d=0; d<dots.length; d++){ dots[d].classList.toggle('active', d===index); }
+    }
+    function goTo(i){ index = (i + slides) % slides; render(); }
+    function next(){ goTo(index + 1); }
+    function prev(){ goTo(index - 1); }
+    function restart(){
+      if(reduced) return;
+      clearInterval(timer);
+      timer = setInterval(next, 4200);
+    }
+
+    nextBtn.addEventListener('click', function(){ next(); restart(); });
+    prevBtn.addEventListener('click', function(){ prev(); restart(); });
+
+    var startX = null;
+    track.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true});
+    track.addEventListener('touchend', function(e){
+      if(startX===null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if(Math.abs(dx) > 40){ dx < 0 ? next() : prev(); restart(); }
+      startX = null;
+    }, {passive:true});
+
+    var carousel = document.getElementById('carousel');
+    carousel.addEventListener('mouseenter', function(){ clearInterval(timer); });
+    carousel.addEventListener('mouseleave', restart);
+
+    render();
+    restart();
+  })();
+
+  // ---- floral wreath generation ----
+  (function(){
+    var wreath = document.getElementById('wreath');
+    var count = 14;
+    var rose = '<svg viewBox="0 0 30 30"><g fill="#C98A94" stroke="#8B4B57" stroke-width="0.6"><ellipse cx="15" cy="9" rx="5" ry="6"/><ellipse cx="9" cy="16" rx="5" ry="6" transform="rotate(-60 9 16)"/><ellipse cx="21" cy="16" rx="5" ry="6" transform="rotate(60 21 16)"/></g><circle cx="15" cy="14" r="3" fill="JEWEL"/></svg>';
+    var leaf = '<svg viewBox="0 0 30 30"><path d="M15 4C10 8 8 16 15 26C22 16 20 8 15 4Z" fill="#9CAE86" stroke="#6E7F58" stroke-width="0.6"/><path d="M15 6V24" stroke="#6E7F58" stroke-width="0.6"/></svg>';
+    var jewels = ['#BE9A55','#BE9A55','#BE9A55','#E8C878'];
+    for (var i = 0; i < count; i++){
+      var el = document.createElement('div');
+      el.className = 'wreath-flower';
+      el.style.setProperty('--i', i);
+      var jewel = jewels[i % jewels.length];
+      el.innerHTML = (i % 3 === 0) ? leaf : rose.replace('JEWEL', jewel);
+      wreath.appendChild(el);
+    }
+  })();
+
+  // ---- background music: starts when the envelope is opened (real user gesture) ----
+  (function(){
+    var bgm = document.getElementById('bgm');
+    var soundBtn = document.getElementById('soundToggle');
+    var soundIcon = document.getElementById('soundIcon');
+    var playToggle = document.getElementById('playToggle');
+    var playIcon = document.getElementById('playIcon');
+
+    var mutedIconPath = '<path d="M4 9v6h4l5 5V4L8 9H4z"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/>';
+    var soundIconPath = soundIcon.innerHTML;
+    var playPath = '<path d="M8 5v14l11-7z"/>';
+    var pausePath = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+
+    function setPlayingUI(playing){
+      soundIcon.innerHTML = playing ? soundIconPath : mutedIconPath;
+      playIcon.innerHTML = playing ? pausePath : playPath;
+    }
+
+    bgm.volume = 0.55;
+
+    function tryPlay(){
+      var p = bgm.play();
+      if(p && p.then){
+        p.then(function(){ setPlayingUI(true); }).catch(function(){ setPlayingUI(false); });
+      }
+    }
+
+    function toggle(){
+      if(bgm.paused){ tryPlay(); } else { bgm.pause(); setPlayingUI(false); }
+    }
+    soundBtn.addEventListener('click', toggle);
+    playToggle.addEventListener('click', toggle);
+
+    window.__startBgm = tryPlay;
+  })();
+
+  // ---- estrellas de la portada (cuento de hadas) ----
+  (function(){
+    var host = document.getElementById('coverStars');
+    if(!host) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var count = reduced ? 0 : 40;
+    for(var i=0;i<count;i++){
+      var s = document.createElement('div');
+      var big = Math.random() < 0.16;
+      s.className = 'star' + (big ? ' big' : '');
+      var size = big ? (3 + Math.random()*2) : (1 + Math.random()*2);
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random()*100 + '%';
+      s.style.top = Math.random()*72 + '%';
+      s.style.animationDuration = (2 + Math.random()*3.5) + 's';
+      s.style.animationDelay = (Math.random()*5) + 's';
+      host.appendChild(s);
+    }
+  })();
+
+  // ---- varita mágica: toca para conjurar la apertura + estallido de destellos ----
+  (function(){
+    var cover = document.getElementById('cover');
+    var wandWrap = document.getElementById('wandWrap');
+    var royalLetter = document.getElementById('royalLetter');
+    var flash = document.getElementById('coverFlash');
+    var hint = document.getElementById('coverHint');
+    var body = document.body;
+    var soundBtn = document.getElementById('soundToggle');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var opened = false;
+
+    function spawnBurst(x, y){
+      if(reduced) return;
+      var colors = ['#F4D28A','#FFF9EA','#EAD9AC','#E8C878','#D9A94B'];
+      var n = 26;
+      for(var i=0;i<n;i++){
+        var el = document.createElement('div');
+        el.className = 'burst-spark';
+        var size = 4 + Math.random()*7;
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        el.style.boxShadow = '0 0 8px 2px rgba(244,210,138,.6)';
+        var angle = (Math.PI * 2 * i) / n + (Math.random()*0.4 - 0.2);
+        var dist = 90 + Math.random()*140;
+        var dx = Math.cos(angle) * dist;
+        var dy = Math.sin(angle) * dist;
+        var dur = 700 + Math.random()*500;
+        el.animate([
+          { transform:'translate(-50%,-50%) translate(0,0) scale(1)', opacity:1 },
+          { transform:'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(.2)', opacity:0 }
+        ], { duration: dur, easing:'cubic-bezier(.2,.7,.3,1)' });
+        document.body.appendChild(el);
+        (function(node, life){ setTimeout(function(){ node.remove(); }, life); })(el, dur + 40);
+      }
+    }
+
+    function openInvitation(e){
+      if(opened) return;
+      opened = true;
+      cover.classList.add('bursting');
+
+      var x = (e && e.clientX) ? e.clientX : window.innerWidth/2;
+      var y = (e && e.clientY) ? e.clientY : window.innerHeight/2;
+      flash.style.setProperty('--fx', x + 'px');
+      flash.style.setProperty('--fy', y + 'px');
+      flash.classList.add('flash');
+      spawnBurst(x, y);
+
+      wandWrap.classList.add('cast');
+      royalLetter.classList.add('cast');
+      if(hint) hint.style.opacity = '0';
+      if(window.__startBgm) window.__startBgm();
+
+      setTimeout(function(){
+        cover.classList.add('hide');
+        body.classList.remove('locked');
+        soundBtn.classList.remove('hidden-init');
+        if(window.__playHeroLetters) window.__playHeroLetters();
+      }, 750);
+    }
+
+    cover.addEventListener('click', openInvitation);
+    cover.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openInvitation(e); }
+    });
+    cover.setAttribute('tabindex','0');
+    cover.setAttribute('role','button');
+    cover.setAttribute('aria-label','Toca para conjurar la invitación');
+  })();
+
+  // ---- heart (decorative like) ----
+  (function(){
+    var heart = document.getElementById('heartBtn');
+    heart.addEventListener('click', function(){ heart.classList.toggle('liked'); });
+  })();
+
+  // ---- add to calendar: dropdown with Google / Outlook / ICS ----
+  (function(){
+    var EVENT_TITLE = 'XV Años de Jocabet Ruby Valenzuela Vilca';
+    var EVENT_LOCATION = 'Cañete Camacho';
+    var EVENT_DESC = 'Celebración de los XV años de Jocabet Ruby';
+    var START_UTC = '20260906T010000Z'; // 05 sep 2026, 8:00 PM Peru (UTC-5)
+    var END_UTC   = '20260906T050000Z'; // medianoche Peru
+
+    var wrap = document.querySelector('.calendar-wrap');
+    var btn = document.getElementById('addCalendarBtn');
+    var dropdown = document.getElementById('calendarDropdown');
+    var gcalLink = document.getElementById('gcalLink');
+    var outlookLink = document.getElementById('outlookLink');
+    var icsBtn = document.getElementById('icsBtn');
+
+    gcalLink.href = 'https://www.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent(EVENT_TITLE)
+      + '&dates=' + START_UTC + '/' + END_UTC
+      + '&details=' + encodeURIComponent(EVENT_DESC)
+      + '&location=' + encodeURIComponent(EVENT_LOCATION);
+
+    var startIso = '2026-09-06T01:00:00Z';
+    var endIso = '2026-09-06T05:00:00Z';
+    outlookLink.href = 'https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent'
+      + '&subject=' + encodeURIComponent(EVENT_TITLE)
+      + '&startdt=' + encodeURIComponent(startIso)
+      + '&enddt=' + encodeURIComponent(endIso)
+      + '&location=' + encodeURIComponent(EVENT_LOCATION)
+      + '&body=' + encodeURIComponent(EVENT_DESC);
+
+    icsBtn.addEventListener('click', function(){
+      var ics = [
+        'BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',
+        'SUMMARY:' + EVENT_TITLE,
+        'DTSTART:20260905T200000',
+        'DTEND:20260906T000000',
+        'LOCATION:' + EVENT_LOCATION,
+        'DESCRIPTION:' + EVENT_DESC,
+        'END:VEVENT','END:VCALENDAR'
+      ].join('\r\n');
+      var blob = new Blob([ics], { type: 'text/calendar' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'XV-Jocabet-Ruby.ics';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      closeDropdown();
+    });
+
+    function openDropdown(){
+      dropdown.classList.add('open');
+      btn.setAttribute('aria-expanded','true');
+    }
+    function closeDropdown(){
+      dropdown.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+    }
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      dropdown.classList.contains('open') ? closeDropdown() : openDropdown();
+    });
+    document.addEventListener('click', function(e){
+      if(!wrap.contains(e.target)) closeDropdown();
+    });
+    gcalLink.addEventListener('click', closeDropdown);
+    outlookLink.addEventListener('click', closeDropdown);
+  })();
+
+  // ---- ambient petals + sparkles across the page ----
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var host = document.getElementById('ambientPetals');
+    if(!host) return;
+    for (var i=0;i<10;i++){
+      var p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random()*100 + '%';
+      p.style.top = '-5%';
+      p.style.animation = 'fall linear infinite';
+      p.style.animationDuration = (14 + Math.random()*10) + 's';
+      p.style.animationDelay = (Math.random()*16) + 's';
+      p.style.opacity = 0.18 + Math.random()*0.22;
+      p.style.transform = 'scale(' + (0.5+Math.random()*0.7) + ')';
+      host.appendChild(p);
+    }
+    for (var j=0;j<22;j++){
+      var s = document.createElement('div');
+      s.className = 'sparkle';
+      var size = 2 + Math.random()*3;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random()*100 + '%';
+      s.style.top = Math.random()*100 + '%';
+      s.style.animationDuration = (2.5 + Math.random()*3) + 's';
+      s.style.animationDelay = (Math.random()*5) + 's';
+      host.appendChild(s);
+    }
+  })();
+
+  // ---- floating petals + sparkles in hero ----
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var host = document.getElementById('petalHost');
+    for (var i=0;i<14;i++){
+      var p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random()*100 + '%';
+      p.style.animationDuration = (8 + Math.random()*7) + 's';
+      p.style.animationDelay = (Math.random()*8) + 's';
+      p.style.opacity = 0.3 + Math.random()*0.4;
+      p.style.transform = 'scale(' + (0.6+Math.random()*0.8) + ')';
+      host.appendChild(p);
+    }
+    for (var j=0;j<16;j++){
+      var s = document.createElement('div');
+      s.className = 'sparkle';
+      var size = 2 + Math.random()*3;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random()*100 + '%';
+      s.style.top = Math.random()*100 + '%';
+      s.style.animationDuration = (2 + Math.random()*3) + 's';
+      s.style.animationDelay = (Math.random()*5) + 's';
+      host.appendChild(s);
+    }
+  })();
+
+  // ---- 3D tilt on featured photo ----
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(hover: none)').matches) return; // skip on touch devices
+    var frame = document.getElementById('featureFrame');
+    if(!frame) return;
+    frame.addEventListener('mousemove', function(e){
+      var rect = frame.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      var rotateY = x * 12;
+      var rotateX = -y * 12;
+      frame.style.transform = 'perspective(800px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
+    });
+    frame.addEventListener('mouseleave', function(){
+      frame.style.transform = 'perspective(800px) rotateX(0) rotateY(0)';
+    });
+  })();
+
+  // ---- countdown ----
+  (function(){
+    var target = new Date("2026-09-05T20:00:00-05:00").getTime();
+    function tick(){
+      var now = Date.now();
+      var diff = Math.max(0, target - now);
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      var pad = function(n){return String(n).padStart(2,'0');};
+      document.getElementById('cd-days').textContent = pad(d);
+      document.getElementById('cd-hours').textContent = pad(h);
+      document.getElementById('cd-min').textContent = pad(m);
+      document.getElementById('cd-sec').textContent = pad(s);
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  // ---- RSVP with persistent shared storage ----
+  (async function(){
+    var form = document.getElementById('rsvpForm');
+    var status = document.getElementById('rsvpStatus');
+    var countEl = document.getElementById('rsvpCount');
+
+    async function refreshCount(){
+      try{
+        var list = await window.storage.list('rsvp:', true);
+        var total = (list && list.keys) ? list.keys.length : 0;
+        countEl.textContent = total > 0
+          ? total + (total === 1 ? ' persona ha confirmado' : ' personas han confirmado')
+          : '';
+      }catch(e){ /* silent */ }
+    }
+    refreshCount();
+
+    var WHATSAPP_NUMBER = '51948357216'; // +51 948 357 216
+
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var name = document.getElementById('rsvpName').value.trim();
+      var attend = document.getElementById('rsvpAttend').value;
+      var guests = document.getElementById('rsvpGuests').value || '0';
+      if(!name){ return; }
+
+      var btn = form.querySelector('.rsvp-btn');
+      btn.disabled = true;
+
+      var msg = 'Hola! Confirmo mi asistencia a los XV años de Jocabet Ruby.\n'
+        + 'Nombre: ' + name + '\n'
+        + 'Asistiré: ' + attend + '\n'
+        + 'Acompañantes: ' + guests;
+      var waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+
+      var waLink = document.getElementById('waLink');
+      waLink.href = waUrl;
+      waLink.click();
+
+      status.textContent = attend === 'Sí'
+        ? '¡Gracias, ' + name + '! Abrimos WhatsApp para que envíes tu confirmación.'
+        : 'Gracias por avisar, ' + name + '. Abrimos WhatsApp para confirmarlo.';
+      form.reset();
+      btn.disabled = false;
+
+      var id = 'rsvp:' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+      var payload = JSON.stringify({ name: name, attending: attend, guests: guests, ts: new Date().toISOString() });
+      try{
+        await window.storage.set(id, payload, true);
+        refreshCount();
+      }catch(err){ /* si falla el guardado no afecta el envío por WhatsApp */ }
+    });
+  })();
+</script>
+</body>
+</html>
